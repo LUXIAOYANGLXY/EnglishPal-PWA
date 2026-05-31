@@ -1,0 +1,48 @@
+{
+    "name": "EnglishPal - 英语口语练习",
+    "short_name": "EnglishPal",
+    "description": "你的英语口语陪练伙伴 - 支持中译英、发音练习、模拟对话",
+    "start_url": "/",
+    "display": "standalone",
+    "display_override": ["standalone", "minimal-ui"],
+    "background_color": "#0F0F23",
+    "theme_color": "#6C5CE7",
+    "orientation": "portrait",
+    "lang": "zh-CN",
+    "dir": "ltr",
+    "scope": "/",
+    "categories": ["education", "productivity"],
+    "icons": [
+        { "src": "icons/icon-72.png",   "sizes": "72x72",   "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-96.png",   "sizes": "96x96",   "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-128.png",  "sizes": "128x128", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-144.png",  "sizes": "144x144", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-152.png",  "sizes": "152x152", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-192.png",  "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-384.png",  "sizes": "384x384", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "screenshots": [],
+    "prefer_related_applications": false,
+    "shortcuts": [
+        {
+            "name": "中译英",
+            "short_name": "翻译",
+            "description": "中文翻译成英文",
+            "url": "/?tab=translate"
+        },
+        {
+            "name": "发音练习",
+            "short_name": "发音",
+            "description": "练习英语发音",
+            "url": "/?tab=pronounce"
+        },
+        {
+            "name": "模拟对话",
+            "short_name": "对话",
+            "description": "英语模拟对话",
+            "url": "/?tab=conversation"
+        }
+    ]
+}

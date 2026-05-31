@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F0F23">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EnglishPal">
+    <meta name="description" content="你的英语口语陪练伙伴">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <title>EnglishPal</title>
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ============ Top Bar ============ -->
+        <header class="top-bar">
+            <h1 class="top-title">🗣️ EnglishPal</h1>
+            <button class="btn-install" id="btn-install" style="display:none;" title="安装到手机">
+                📲 安装
+            </button>
+        </header>
+
+        <!-- ============ Main Content Area ============ -->
+        <main class="main-content" id="main-content">
+
+            <!-- ===== Translate Panel ===== -->
+            <section class="page-panel active" id="panel-translate">
+                <!-- Mode Toggle -->
+                <div class="mode-toggle-row">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" data-mode="voice" id="t-mode-voice">🎤 语音</button>
+                        <button class="mode-btn" data-mode="text" id="t-mode-text">⌨️ 打字</button>
+                    </div>
+                </div>
+
+                <!-- Voice Mode -->
+                <div class="mode-section" id="t-voice-section">
+                    <div class="mic-area">
+                        <button class="btn-mic" id="btn-t-record">
+                            <span class="mic-icon">🎤</span>
+                            <span class="mic-label">点击说话</span>
+                        </button>
+                        <div class="mic-status" id="t-status"></div>
+                    </div>
+                </div>
+
+                <!-- Text Mode -->
+                <div class="mode-section" id="t-text-section" style="display:none;">
+                    <textarea class="text-input" id="t-text-input"
+                        placeholder="输入中文，按右下角按钮翻译..."
+                        rows="3"></textarea>
+                    <button class="btn-primary btn-full" id="btn-t-text-go">🔄 翻译成英文</button>
+                </div>
+
+                <!-- Chinese Result -->
+                <div class="result-card" id="t-chinese-card">
+                    <div class="result-label">📝 中文</div>
+                    <div class="result-text" id="t-chinese-text">等待输入...</div>
+                </div>
+
+                <!-- Translate Button (voice mode) -->
+                <button class="btn-primary btn-full" id="btn-t-do" disabled>🔄 翻译成英文</button>
+
+                <!-- English Result -->
+                <div class="result-card accent-border" id="t-english-card">
+                    <div class="result-label">🇬🇧 English</div>
+                    <div class="result-text" id="t-english-text">等待翻译...</div>
+                </div>
+
+                <!-- Actions -->
+                <div class="action-row">
+                    <select class="voice-select" id="t-voice-select">
+                        <option value="en-US">🇺🇸 美式</option>
+                        <option value="en-GB">🇬🇧 英式</option>
+                    </select>
+                    <button class="btn-action" id="btn-t-speak" disabled>🔊</button>
+                    <button class="btn-action" id="btn-t-copy" disabled>📋</button>
+                </div>
+
+                <!-- History -->
+                <div class="history-section" id="t-history">
+                    <h3 class="section-title">📜 最近翻译</h3>
+                    <div class="history-list" id="t-history-list"></div>
+                </div>
+            </section>
+
+            <!-- ===== Pronounce Panel ===== -->
+            <section class="page-panel" id="panel-pronounce">
+                <!-- Level Filter - Horizontal Scroll -->
+                <div class="filter-scroll">
+                    <button class="pill-btn active" data-level="all">全部</button>
+                    <button class="pill-btn" data-level="beginner">🔰 初级</button>
+                    <button class="pill-btn" data-level="intermediate">⭐ 中级</button>
+                    <button class="pill-btn" data-level="advanced">💎 高级</button>
+                </div>
+
+                <!-- Word List -->
+                <div class="word-list" id="p-word-list"></div>
+
+                <!-- Practice Panel (bottom sheet style) -->
+                <div class="practice-sheet" id="p-practice-sheet" style="display:none;">
+                    <div class="practice-word" id="p-current-word">
+                        <span class="placeholder-text">↑ 选择一个短语</span>
+                    </div>
+                    <div class="practice-info" id="p-word-info" style="display:none;">
+                        <div class="practice-phonetic" id="p-phonetic"></div>
+                        <div class="practice-tip" id="p-tip"></div>
+                    </div>
+
+                    <!-- Custom input -->
+                    <div class="custom-row">
+                        <input type="text" class="text-input-inline" id="p-custom-input"
+                            placeholder="✏️ 或输入自定义内容...">
+                        <button class="btn-primary btn-sm" id="btn-p-custom-go">开始</button>
+                    </div>
+
+                    <div class="practice-actions">
+                        <button class="btn-primary" id="btn-p-model">🔊 示范</button>
+                        <button class="btn-mic-sm" id="btn-p-record">
+                            <span>🎤</span>
+                        </button>
+                        <button class="btn-action" id="btn-p-playback" disabled>▶️ 回放</button>
+                    </div>
+                    <div class="mic-status" id="p-status"></div>
+                </div>
+            </section>
+
+            <!-- ===== Conversation Panel ===== -->
+            <section class="page-panel" id="panel-conversation">
+                <!-- Scenario Selector -->
+                <div class="scenario-bar">
+                    <select class="select-full" id="c-scenario-select">
+                        <option value="">-- 选择对话场景 --</option>
+                    </select>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="chat-area" id="c-chat-area">
+                    <div class="chat-messages" id="c-chat-messages">
+                        <div class="chat-empty">
+                            <div class="empty-icon">🤖</div>
+                            <p>选择场景开始对话</p>
+                            <p class="empty-sub">AI角色会用英语和你交流</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Bar (fixed at bottom of chat) -->
+                <div class="chat-bar" id="c-chat-bar" style="display:none;">
+                    <input type="text" class="chat-input" id="c-text-input"
+                        placeholder="输入英文回答...">
+                    <button class="btn-send" id="btn-c-send">发送</button>
+                    <button class="btn-mic-mini" id="btn-c-speak">🎤</button>
+                    <button class="btn-action btn-sm" id="btn-c-repeat" style="display:none;">🔄</button>
+                </div>
+                <div class="mic-status chat-status" id="c-status"></div>
+                <div class="chat-recognized" id="c-recognized"></div>
+
+                <button class="btn-primary btn-full" id="btn-c-restart" style="display:none;">
+                    🔄 重新开始
+                </button>
+            </section>
+
+        </main>
+
+        <!-- ============ Bottom Navigation ============ -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="translate">
+                <span class="nav-icon">🈂️</span>
+                <span class="nav-label">翻译</span>
+            </button>
+            <button class="nav-btn" data-tab="pronounce">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">发音</span>
+            </button>
+            <button class="nav-btn" data-tab="conversation">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">对话</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/speech.js"></script>
+    <script src="data/scenarios.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/pronounce.js"></script>
+    <script src="js/conversation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

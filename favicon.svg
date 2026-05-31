@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6C5CE7"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  <!-- Speech bubble -->
+  <g transform="translate(170,140)" fill="white">
+    <path d="M160,80 C160,35.9 124.1,0 80,0 C35.9,0 0,35.9 0,80 C0,106 15,128.6 37,143 L30,185 L75,162 C88.5,167 102.5,170 116,167 C60,150 20,118 20,80 C20,35.9 55.9,0 116,0 C176.1,0 212,35.9 212,80 C212,110.6 192.3,137.4 163,154 C161.8,154.4 160.6,153.1 160,152 C154,146 143,138 160,80 Z M140,80 C140,40 116,20 80,20 C44,20 20,40 20,80 C20,108 35,126 57,140 L50,175 L90,155 C105,162 119,165 132,165 C60,150 40,120 40,80 C40,40 60,20 100,20 C140,20 160,40 160,80 Z"/>
+  </g>
+  <!-- Sound waves -->
+  <g transform="translate(310,180)" fill="none" stroke="white" stroke-width="12" stroke-linecap="round">
+    <path d="M0,30 Q30,30 30,0" opacity="0.9"/>
+    <path d="M0,50 Q50,50 50,0" opacity="0.7"/>
+    <path d="M0,70 Q70,70 70,0" opacity="0.5"/>
+  </g>
+</svg>
